@@ -1,11 +1,131 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hello World</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FinTech | Home</title>
+  <link rel="stylesheet" href="css/tailwind.css" />
+  <link rel="stylesheet" href="css/style.css" />
 </head>
-<body>
-    <title>Hello World</title>
+<body class="app-shell bg-zinc-100 text-zinc-900 antialiased">
+
+  <div class="min-h-screen flex flex-col lg:flex-row">
+
+    <!-- Sidebar Desktop (Fiel ao protótipo) -->
+    <aside class="sidebar-panel hidden lg:flex lg:flex-col lg:w-60 bg-white border-r border-zinc-200 p-5 justify-between shrink-0">
+      <div>
+        <!-- Marca -->
+        <div class="h-10 flex items-center justify-center mb-8">
+          <span class="text-xl font-bold tracking-tight text-zinc-900">FinTech</span>
+        </div>
+
+        <!-- Seção MENUS -->
+        <p class="px-3 mb-2 text-[11px] font-semibold uppercase tracking-wider text-zinc-400">Menus</p>
+
+        <nav class="space-y-1">
+          <a href="#home" class="nav-active flex items-center gap-3 px-3.5 py-2.5 rounded-lg bg-zinc-600 text-white text-sm font-medium">
+            <svg class="w-4 h-4 shrink-0" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0h6" />
+            </svg>
+            Home
+          </a>
+
+          <a href="#transacoes" class="nav-link flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 text-sm font-medium transition">
+            <svg class="w-4 h-4 shrink-0" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4" />
+            </svg>
+            Transações
+          </a>
+
+          <a href="#transacoes" class="nav-link flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 text-sm font-medium transition">
+            <svg class="w-4 h-4 shrink-0" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+            </svg>
+            Investimentos
+          </a>
+
+          <a href="#home" class="nav-link flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 text-sm font-medium transition">
+            <svg class="w-4 h-4 shrink-0" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+            Configuração
+          </a>
+        </nav>
+      </div>
+
+      <!-- Rodapé Sidebar: Sair -->
+      <div class="pt-4 border-t border-zinc-200">
+        <a href="#home" class="nav-link flex items-center gap-3 px-3.5 py-2 rounded-lg text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 text-sm font-medium transition">
+          <svg class="w-4 h-4 shrink-0" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z" />
+          </svg>
+          Sair
+        </a>
+      </div>
+    </aside>
+
+    <!-- Área Direita -->
+    <div class="flex-1 flex flex-col">
+
+      <!-- Topbar -->
+      <header class="topbar-panel h-16 bg-white border-b border-zinc-200 px-4 sm:px-8 flex items-center justify-between sticky top-0 z-10">
+        <div class="flex items-center gap-2 lg:hidden">
+          <span class="text-lg font-bold tracking-tight text-zinc-900">FinTech</span>
+        </div>
+
+        <div class="hidden lg:block"></div>
+
+        <!-- Perfil do Usuário -->
+        <div class="flex items-center gap-2.5">
+          <div class="surface-subtle flex items-center gap-2 px-3.5 py-1.5 rounded-lg border border-zinc-200 bg-zinc-50 text-xs sm:text-sm font-medium text-zinc-700">
+            <svg class="w-4 h-4 text-zinc-500" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+            </svg>
+            <span>Jean Duarte Q.</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Conteúdo Principal -->
+      <main id="home" class="p-4 sm:p-6 max-w-7xl w-full mx-auto space-y-5 pb-24 lg:pb-8">
+
+        <!-- 3 Cards Superiores -->
+        <section class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
+          <!-- Saldo Total -->
+          <div class="surface-card bg-white rounded-xl p-5 sm:p-6 border border-zinc-200 shadow-xs card-elevate">
+            <p class="text-sm font-semibold text-zinc-700 mb-3">Saldo Total</p>
+            <p class="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-900 tabular-nums">R$ 6.701,52</p>
+            <p class="text-xs text-zinc-400 mt-2">Sem informações do mês anterior</p>
+          </div>
+
+          <!-- Receitas -->
+          <div class="surface-card bg-white rounded-xl p-5 sm:p-6 border border-zinc-200 shadow-xs card-elevate">
+            <p class="text-sm font-semibold text-zinc-700 mb-3">Receitas:</p>
+            <p class="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-900 tabular-nums">R$ 7.730,00</p>
+            <p class="text-xs text-zinc-400 mt-2">Sem informações do mês anterior</p>
+          </div>
+
+          <!-- Despesas -->
+          <div class="surface-card bg-white rounded-xl p-5 sm:p-6 border border-zinc-200 shadow-xs card-elevate">
+            <p class="text-sm font-semibold text-zinc-700 mb-3">Despesas:</p>
+            <p class="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-900 tabular-nums">R$ 1.028,48</p>
+            <p class="text-xs text-zinc-400 mt-2">Sem informações do mês anterior</p>
+          </div>
+        </section>
+
+      </main>
+    </div>
+
+    <!-- Navegação Mobile Inferior -->
+    <nav class="mobile-bar lg:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-zinc-200 px-6 py-3 flex justify-between items-center text-xs font-medium text-zinc-500 z-40">
+      <a href="#home" class="text-zinc-900 font-semibold">Home</a>
+      <a href="#transacoes" class="hover:text-zinc-900">Transações</a>
+      <a href="#transacoes" class="hover:text-zinc-900">Investimentos</a>
+      <a href="#home" class="hover:text-zinc-900">Configuração</a>
+    </nav>
+
+  </div>
+
 </body>
 </html>
