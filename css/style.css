@@ -1,4 +1,4 @@
-/* Identidade Visual FinTech - Etapa 2 */
+/* Identidade Visual e Interações Offline FinTech - Etapa 3 */
 html {
   scroll-behavior: smooth;
 }
@@ -14,4 +14,123 @@ body {
 .card-elevate:hover {
   transform: translateY(-2px);
   box-shadow: 0 8px 20px -6px rgba(24, 24, 27, 0.08);
+}
+
+/* 1. Interação: Modo Privacidade (Ocultar / Mostrar valores) */
+.icone-olho-fechado {
+  display: none;
+}
+
+.valor-sensivel {
+  transition: filter 0.2s ease;
+}
+
+#toggle-privacidade:checked ~ .app-shell .valor-sensivel {
+  filter: blur(6px);
+  user-select: none;
+}
+
+#toggle-privacidade:checked ~ .app-shell .icone-olho-aberto {
+  display: none;
+}
+
+#toggle-privacidade:checked ~ .app-shell .icone-olho-fechado {
+  display: block;
+}
+
+/* 2. Interação: Filtro de Tipo (Todas / Receitas / Despesas) */
+#filtro-todas:checked ~ .barra-filtros label[for="filtro-todas"],
+#filtro-receitas:checked ~ .barra-filtros label[for="filtro-receitas"],
+#filtro-despesas:checked ~ .barra-filtros label[for="filtro-despesas"] {
+  background-color: #52525b;
+  border-color: #52525b;
+  color: #ffffff;
+}
+
+#filtro-receitas:checked ~ .tabela-card tr.row-despesa {
+  display: none;
+}
+
+#filtro-despesas:checked ~ .tabela-card tr.row-receita {
+  display: none;
+}
+
+/* 3. Interação: Filtro de Período (Mês Atual / Dia Atual) */
+#periodo-mes:checked ~ .barra-periodo label[for="periodo-mes"],
+#periodo-dia:checked ~ .barra-periodo label[for="periodo-dia"] {
+  background-color: #52525b;
+  border-color: #52525b;
+  color: #ffffff;
+}
+
+#periodo-dia:checked ~ .tabela-card tr.dia-anterior {
+  display: none;
+}
+
+/* 4. Interação: Modal Nova Transação */
+.modal-overlay {
+  display: none;
+}
+
+#modal-transacao:checked ~ .app-shell .modal-overlay {
+  display: flex;
+}
+
+/* 5. Interação: Tema Escuro (Dark Mode no ícone de Lua) */
+.icone-sol {
+  display: none;
+}
+
+#toggle-tema:checked ~ .app-shell .icone-lua {
+  display: none;
+}
+
+#toggle-tema:checked ~ .app-shell .icone-sol {
+  display: block;
+}
+
+#toggle-tema:checked ~ .app-shell {
+  background-color: #09090b;
+  color: #f4f4f5;
+}
+
+#toggle-tema:checked ~ .app-shell .sidebar-panel,
+#toggle-tema:checked ~ .app-shell .topbar-panel,
+#toggle-tema:checked ~ .app-shell .surface-card,
+#toggle-tema:checked ~ .app-shell .mobile-bar {
+  background-color: #18181b;
+  border-color: #27272a;
+}
+
+#toggle-tema:checked ~ .app-shell .surface-subtle,
+#toggle-tema:checked ~ .app-shell .icon-btn {
+  background-color: #27272a;
+  border-color: #3f3f46;
+  color: #e4e4e7;
+}
+
+#toggle-tema:checked ~ .app-shell .brand-title,
+#toggle-tema:checked ~ .app-shell .card-value,
+#toggle-tema:checked ~ .app-shell .row-title {
+  color: #fafafa;
+}
+
+#toggle-tema:checked ~ .app-shell .card-label,
+#toggle-tema:checked ~ .app-shell .nav-link {
+  color: #a1a1aa;
+}
+
+#toggle-tema:checked ~ .app-shell .nav-link:hover,
+#toggle-tema:checked ~ .app-shell .table-row-item:hover {
+  background-color: #27272a;
+  color: #ffffff;
+}
+
+#toggle-tema:checked ~ .app-shell .table-head {
+  background-color: #27272a;
+  border-color: #3f3f46;
+}
+
+#toggle-tema:checked ~ .app-shell .sidebar-divider {
+  border-color: #27272a;
 }
