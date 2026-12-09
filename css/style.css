@@ -5,12 +5,6 @@
   --color-row-hover: #fafafa;
 }
 
-.controle-oculto,
-.view-desenvolvimento,
-.modulo-nome {
-  display: none;
-}
-
 .nav-lista {
   list-style: none;
 }
@@ -32,54 +26,10 @@
   flex-shrink: 0;
 }
 
-/* Estado ativo dos menus e alternância de tela */
-#rota-home:checked ~ .app-shell .nav-home,
-#rota-transacoes:checked ~ .app-shell .nav-transacoes,
-#rota-investimentos:checked ~ .app-shell .nav-investimentos,
-#rota-configuracao:checked ~ .app-shell .nav-configuracao {
-  background-color: var(--color-zinc-900);
-  color: #ffffff;
-}
-
-#rota-transacoes:checked ~ .app-shell .view-home,
-#rota-investimentos:checked ~ .app-shell .view-home,
-#rota-configuracao:checked ~ .app-shell .view-home {
-  display: none;
-}
-
-#rota-transacoes:checked ~ .app-shell .view-desenvolvimento,
-#rota-investimentos:checked ~ .app-shell .view-desenvolvimento,
-#rota-configuracao:checked ~ .app-shell .view-desenvolvimento {
-  display: block;
-}
-
-#rota-transacoes:checked ~ .app-shell .modulo-transacoes,
-#rota-investimentos:checked ~ .app-shell .modulo-investimentos,
-#rota-configuracao:checked ~ .app-shell .modulo-configuracao {
-  display: inline;
-}
-
-/* Filtros do Histórico de Transações (Tipo e Período) */
-#filtro-todas:checked ~ .barra-filtros .pill-todas,
-#filtro-receitas:checked ~ .barra-filtros .pill-receitas,
-#filtro-despesas:checked ~ .barra-filtros .pill-despesas,
-#periodo-mes:checked ~ .barra-periodo .btn-mes,
-#periodo-dia:checked ~ .barra-periodo .btn-dia {
-  background-color: var(--color-zinc-900);
-  border-color: var(--color-zinc-900);
-  color: #ffffff;
-}
-
-#filtro-receitas:checked ~ .tabela-card .row-despesa {
-  display: none;
-}
-
-#filtro-despesas:checked ~ .tabela-card .row-receita {
-  display: none;
-}
-
-#periodo-dia:checked ~ .tabela-card .dia-anterior {
-  display: none;
+/* Efeito visual ao clicar/focar nos menus e filtros */
+.btn-clique:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--color-zinc-900);
 }
 
 .card-fintech {
