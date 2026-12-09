@@ -5,6 +5,12 @@
   --color-row-hover: #fafafa;
 }
 
+.controle-oculto,
+.view-desenvolvimento,
+.modulo-nome {
+  display: none;
+}
+
 .nav-lista {
   list-style: none;
 }
@@ -20,6 +26,60 @@
 .sidebar {
   flex-shrink: 0;
   border-bottom: 1px solid var(--color-zinc-200);
+}
+
+.sidebar-rodape {
+  flex-shrink: 0;
+}
+
+/* Estado ativo dos menus e alternância de tela */
+#rota-home:checked ~ .app-shell .nav-home,
+#rota-transacoes:checked ~ .app-shell .nav-transacoes,
+#rota-investimentos:checked ~ .app-shell .nav-investimentos,
+#rota-configuracao:checked ~ .app-shell .nav-configuracao {
+  background-color: var(--color-zinc-900);
+  color: #ffffff;
+}
+
+#rota-transacoes:checked ~ .app-shell .view-home,
+#rota-investimentos:checked ~ .app-shell .view-home,
+#rota-configuracao:checked ~ .app-shell .view-home {
+  display: none;
+}
+
+#rota-transacoes:checked ~ .app-shell .view-desenvolvimento,
+#rota-investimentos:checked ~ .app-shell .view-desenvolvimento,
+#rota-configuracao:checked ~ .app-shell .view-desenvolvimento {
+  display: block;
+}
+
+#rota-transacoes:checked ~ .app-shell .modulo-transacoes,
+#rota-investimentos:checked ~ .app-shell .modulo-investimentos,
+#rota-configuracao:checked ~ .app-shell .modulo-configuracao {
+  display: inline;
+}
+
+/* Filtros do Histórico de Transações (Tipo e Período) */
+#filtro-todas:checked ~ .barra-filtros .pill-todas,
+#filtro-receitas:checked ~ .barra-filtros .pill-receitas,
+#filtro-despesas:checked ~ .barra-filtros .pill-despesas,
+#periodo-mes:checked ~ .barra-periodo .btn-mes,
+#periodo-dia:checked ~ .barra-periodo .btn-dia {
+  background-color: var(--color-zinc-900);
+  border-color: var(--color-zinc-900);
+  color: #ffffff;
+}
+
+#filtro-receitas:checked ~ .tabela-card .row-despesa {
+  display: none;
+}
+
+#filtro-despesas:checked ~ .tabela-card .row-receita {
+  display: none;
+}
+
+#periodo-dia:checked ~ .tabela-card .dia-anterior {
+  display: none;
 }
 
 .card-fintech {
@@ -61,23 +121,30 @@
   letter-spacing: 0.3px;
 }
 
-.campo-form {
-  outline: none;
-  transition: .3s;
-}
-
-.campo-form::placeholder {
-  color: var(--color-zinc-500);
-}
-
-.campo-form:focus {
-  border-color: var(--color-zinc-900);
-  border-width: 2px;
-}
-
 @media (width >= 1024px) {
+  .app-shell {
+    height: 100dvh;
+    overflow: hidden;
+  }
+
   .sidebar {
+    height: 100dvh;
+    overflow: hidden;
     border-bottom: none;
     border-right: 1px solid var(--color-zinc-200);
+  }
+
+  .sidebar-topo {
+    min-height: 0;
+    overflow-y: auto;
+  }
+
+  .conteudo-shell {
+    height: 100dvh;
+    overflow: hidden;
+  }
+
+  .area-scroll {
+    overflow-y: auto;
   }
 }

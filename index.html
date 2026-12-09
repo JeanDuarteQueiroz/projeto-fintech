@@ -16,11 +16,17 @@
 </head>
 <body class="bg-zinc-100 text-zinc-900 font-poppins">
 
-  <div class="min-h-screen flex flex-col lg:flex-row">
+  <!-- Controles de navegação sem JavaScript -->
+  <input type="radio" name="nav-rota" id="rota-home" class="controle-oculto" checked>
+  <input type="radio" name="nav-rota" id="rota-transacoes" class="controle-oculto">
+  <input type="radio" name="nav-rota" id="rota-investimentos" class="controle-oculto">
+  <input type="radio" name="nav-rota" id="rota-configuracao" class="controle-oculto">
 
-    <!-- Barra Lateral / Menu Principal -->
+  <div class="app-shell min-h-screen flex flex-col lg:flex-row">
+
+    <!-- Barra Lateral Fixa no Desktop -->
     <aside class="sidebar w-full lg:w-64 bg-white p-5 flex flex-col justify-between gap-5">
-      <div class="flex flex-col gap-5">
+      <div class="sidebar-topo flex flex-col gap-5">
         <div class="flex items-center gap-3">
           <span class="size-9 rounded-lg bg-fintech-dark text-white flex items-center justify-center">
             <i class="fa-solid fa-wallet"></i>
@@ -28,47 +34,47 @@
           <strong class="logo-texto text-xl font-bold text-zinc-900">FinTech</strong>
         </div>
 
-        <nav>
+        <nav class="menu-scroll">
           <p class="px-3 mb-2 text-xs font-semibold uppercase text-zinc-400">Menu</p>
           <ul class="nav-lista flex flex-row flex-wrap lg:flex-col gap-2">
             <li>
-              <a href="#resumo" class="link-menu flex items-center gap-3 px-3 py-2 rounded-lg bg-fintech-dark text-white text-sm font-medium duration-300 ease-in-out">
+              <label for="rota-home" class="link-menu nav-home flex items-center gap-3 px-3 py-2 rounded-lg text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 text-sm font-medium hover:cursor-pointer duration-300 ease-in-out">
                 <i class="fa-solid fa-house"></i>
                 <span>Home</span>
-              </a>
+              </label>
             </li>
             <li>
-              <a href="#transacoes" class="link-menu flex items-center gap-3 px-3 py-2 rounded-lg text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 text-sm font-medium duration-300 ease-in-out">
+              <label for="rota-transacoes" class="link-menu nav-transacoes flex items-center gap-3 px-3 py-2 rounded-lg text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 text-sm font-medium hover:cursor-pointer duration-300 ease-in-out">
                 <i class="fa-solid fa-arrow-right-arrow-left"></i>
                 <span>Transações</span>
-              </a>
+              </label>
             </li>
             <li>
-              <a href="#novo-lancamento" class="link-menu flex items-center gap-3 px-3 py-2 rounded-lg text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 text-sm font-medium duration-300 ease-in-out">
-                <i class="fa-solid fa-circle-plus"></i>
-                <span>Lançamentos</span>
-              </a>
+              <label for="rota-investimentos" class="link-menu nav-investimentos flex items-center gap-3 px-3 py-2 rounded-lg text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 text-sm font-medium hover:cursor-pointer duration-300 ease-in-out">
+                <i class="fa-solid fa-chart-line"></i>
+                <span>Investimentos</span>
+              </label>
             </li>
             <li>
-              <a href="#rodape" class="link-menu flex items-center gap-3 px-3 py-2 rounded-lg text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 text-sm font-medium duration-300 ease-in-out">
+              <label for="rota-configuracao" class="link-menu nav-configuracao flex items-center gap-3 px-3 py-2 rounded-lg text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 text-sm font-medium hover:cursor-pointer duration-300 ease-in-out">
                 <i class="fa-solid fa-gear"></i>
-                <span>Informações</span>
-              </a>
+                <span>Configuração</span>
+              </label>
             </li>
           </ul>
         </nav>
       </div>
 
-      <div class="pt-4 border-t border-zinc-200">
-        <a href="#resumo" class="link-menu flex items-center gap-3 px-3 py-2 rounded-lg text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 text-sm font-medium duration-300 ease-in-out">
+      <div class="sidebar-rodape pt-4 border-t border-zinc-200">
+        <label for="rota-home" class="link-menu flex items-center gap-3 px-3 py-2 rounded-lg text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 text-sm font-medium hover:cursor-pointer duration-300 ease-in-out">
           <i class="fa-solid fa-right-from-bracket"></i>
           <span>Sair</span>
-        </a>
+        </label>
       </div>
     </aside>
 
     <!-- Área de Conteúdo -->
-    <div class="flex-1 flex flex-col">
+    <div class="conteudo-shell flex-1 flex flex-col">
 
       <!-- Cabeçalho -->
       <header class="bg-white border-b border-zinc-200 px-4 sm:px-8 py-4 flex flex-wrap items-center justify-between gap-3">
@@ -83,260 +89,240 @@
         </div>
       </header>
 
-      <!-- Conteúdo Principal -->
-      <main class="flex-1 p-4 sm:p-6">
-        <div class="max-w-7xl w-full mx-auto flex flex-col gap-6">
+      <!-- Área Rolável do Conteúdo Principal e Rodapé -->
+      <div class="area-scroll flex-1 flex flex-col">
 
-          <!-- Resumo Financeiro (3 Cards) -->
-          <section id="resumo" class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
-            <article class="card-fintech bg-white rounded-xl p-5 sm:p-6 border border-zinc-200">
-              <div class="flex items-center justify-between mb-3">
-                <h2 class="text-sm font-semibold text-zinc-600">Saldo Total</h2>
-                <span class="size-9 rounded-lg bg-zinc-100 text-zinc-700 flex items-center justify-center">
-                  <i class="fa-solid fa-building-columns"></i>
-                </span>
-              </div>
-              <p class="text-2xl sm:text-3xl font-bold text-zinc-900">R$ 6.701,52</p>
-              <p class="text-xs text-zinc-400 mt-2">Saldo atualizado em 03/10/2026</p>
-            </article>
+        <main class="flex-1 p-4 sm:p-6">
+          <div class="max-w-7xl w-full mx-auto">
 
-            <article class="card-fintech bg-white rounded-xl p-5 sm:p-6 border border-zinc-200">
-              <div class="flex items-center justify-between mb-3">
-                <h2 class="text-sm font-semibold text-zinc-600">Receitas</h2>
-                <span class="size-9 rounded-lg bg-emerald-50 text-emerald-700 flex items-center justify-center">
-                  <i class="fa-solid fa-arrow-trend-up"></i>
-                </span>
-              </div>
-              <p class="text-2xl sm:text-3xl font-bold text-emerald-700">R$ 7.730,00</p>
-              <p class="text-xs text-zinc-400 mt-2">2 entradas registradas no mês</p>
-            </article>
+            <!-- VISÃO PRINCIPAL: HOME -->
+            <div class="view-home flex flex-col gap-6">
 
-            <article class="card-fintech bg-white rounded-xl p-5 sm:p-6 border border-zinc-200">
-              <div class="flex items-center justify-between mb-3">
-                <h2 class="text-sm font-semibold text-zinc-600">Despesas</h2>
-                <span class="size-9 rounded-lg bg-rose-50 text-rose-700 flex items-center justify-center">
-                  <i class="fa-solid fa-arrow-trend-down"></i>
-                </span>
-              </div>
-              <p class="text-2xl sm:text-3xl font-bold text-rose-700">R$ 1.028,48</p>
-              <p class="text-xs text-zinc-400 mt-2">4 saídas registradas no mês</p>
-            </article>
-          </section>
+              <!-- Resumo Financeiro (3 Cards) -->
+              <section id="resumo" class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
+                <article class="card-fintech bg-white rounded-xl p-5 sm:p-6 border border-zinc-200">
+                  <div class="flex items-center justify-between mb-3">
+                    <h2 class="text-sm font-semibold text-zinc-600">Saldo Total</h2>
+                    <span class="size-9 rounded-lg bg-zinc-100 text-zinc-700 flex items-center justify-center">
+                      <i class="fa-solid fa-building-columns"></i>
+                    </span>
+                  </div>
+                  <p class="text-2xl sm:text-3xl font-bold text-zinc-900">R$ 6.701,52</p>
+                  <p class="text-xs text-zinc-400 mt-2">Saldo atualizado em 03/10/2026</p>
+                </article>
 
-          <!-- Histórico de Transações (Tabela Semântica) -->
-          <section id="transacoes" class="card-fintech bg-white rounded-xl border border-zinc-200 overflow-hidden">
-            <div class="px-5 py-4 border-b border-zinc-200 flex flex-wrap items-center justify-between gap-3">
-              <div>
-                <h2 class="text-base sm:text-lg font-bold text-zinc-900">Histórico de transações</h2>
-                <p class="text-xs text-zinc-500">Período: Outubro de 2026</p>
-              </div>
-              <a href="#novo-lancamento" class="link-menu px-4 py-2 rounded-lg bg-fintech-dark hover:bg-zinc-800 text-white text-xs font-semibold duration-300 ease-in-out">
-                <i class="fa-solid fa-plus"></i> Nova transação
-              </a>
-            </div>
+                <article class="card-fintech bg-white rounded-xl p-5 sm:p-6 border border-zinc-200">
+                  <div class="flex items-center justify-between mb-3">
+                    <h2 class="text-sm font-semibold text-zinc-600">Receitas</h2>
+                    <span class="size-9 rounded-lg bg-emerald-50 text-emerald-700 flex items-center justify-center">
+                      <i class="fa-solid fa-arrow-trend-up"></i>
+                    </span>
+                  </div>
+                  <p class="text-2xl sm:text-3xl font-bold text-emerald-700">R$ 7.730,00</p>
+                  <p class="text-xs text-zinc-400 mt-2">2 entradas registradas no mês</p>
+                </article>
 
-            <div class="tabela-wrapper">
-              <table class="tabela-fintech w-full text-left">
-                <caption>Extrato de movimentações financeiras de Outubro de 2026</caption>
-                <thead>
-                  <tr class="bg-zinc-50 border-b border-zinc-200 text-xs font-semibold uppercase text-zinc-500">
-                    <th class="py-3 px-4 sm:px-5">Data</th>
-                    <th class="py-3 px-4 sm:px-5">Título</th>
-                    <th class="py-3 px-4 sm:px-5">Descrição</th>
-                    <th class="py-3 px-4 sm:px-5">Categoria</th>
-                    <th class="py-3 px-4 sm:px-5">Status</th>
-                    <th class="py-3 px-4 sm:px-5 text-right">Valor</th>
-                  </tr>
-                </thead>
-                <tbody class="text-xs sm:text-sm">
-                  <tr class="border-b border-zinc-100">
-                    <td class="py-3 px-4 sm:px-5 text-zinc-500 text-nowrap">03/10/2026</td>
-                    <td class="py-3 px-4 sm:px-5 font-semibold text-zinc-800 text-nowrap">Mercado Central</td>
-                    <td class="py-3 px-4 sm:px-5 text-zinc-500">Compra no débito</td>
-                    <td class="py-3 px-4 sm:px-5 text-zinc-600">Alimentação</td>
-                    <td class="py-3 px-4 sm:px-5 text-nowrap">
-                      <span class="badge-status px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-semibold">Concluída</span>
-                    </td>
-                    <td class="py-3 px-4 sm:px-5 text-right font-semibold text-rose-700 text-nowrap">- R$ 186,40</td>
-                  </tr>
+                <article class="card-fintech bg-white rounded-xl p-5 sm:p-6 border border-zinc-200">
+                  <div class="flex items-center justify-between mb-3">
+                    <h2 class="text-sm font-semibold text-zinc-600">Despesas</h2>
+                    <span class="size-9 rounded-lg bg-rose-50 text-rose-700 flex items-center justify-center">
+                      <i class="fa-solid fa-arrow-trend-down"></i>
+                    </span>
+                  </div>
+                  <p class="text-2xl sm:text-3xl font-bold text-rose-700">R$ 1.028,48</p>
+                  <p class="text-xs text-zinc-400 mt-2">4 saídas registradas no mês</p>
+                </article>
+              </section>
 
-                  <tr class="border-b border-zinc-100">
-                    <td class="py-3 px-4 sm:px-5 text-zinc-500 text-nowrap">03/10/2026</td>
-                    <td class="py-3 px-4 sm:px-5 font-semibold text-zinc-800 text-nowrap">PIX do Fulano</td>
-                    <td class="py-3 px-4 sm:px-5 text-zinc-500">Transferência via PIX</td>
-                    <td class="py-3 px-4 sm:px-5 text-zinc-600">Transferência</td>
-                    <td class="py-3 px-4 sm:px-5 text-nowrap">
-                      <span class="badge-status px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-semibold">Concluída</span>
-                    </td>
-                    <td class="py-3 px-4 sm:px-5 text-right font-semibold text-emerald-700 text-nowrap">+ R$ 1.250,00</td>
-                  </tr>
+              <!-- Histórico de Transações com Filtros -->
+              <section id="transacoes" class="flex flex-col gap-4">
 
-                  <tr class="border-b border-zinc-100">
-                    <td class="py-3 px-4 sm:px-5 text-zinc-500 text-nowrap">02/10/2026</td>
-                    <td class="py-3 px-4 sm:px-5 font-semibold text-zinc-800 text-nowrap">Energia Elétrica</td>
-                    <td class="py-3 px-4 sm:px-5 text-zinc-500">Débito automático</td>
-                    <td class="py-3 px-4 sm:px-5 text-zinc-600">Moradia</td>
-                    <td class="py-3 px-4 sm:px-5 text-nowrap">
-                      <span class="badge-status px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-semibold">Concluída</span>
-                    </td>
-                    <td class="py-3 px-4 sm:px-5 text-right font-semibold text-rose-700 text-nowrap">- R$ 342,18</td>
-                  </tr>
+                <!-- Controles de filtro para o histórico -->
+                <input type="radio" name="filtro-tipo" id="filtro-todas" class="controle-oculto" checked>
+                <input type="radio" name="filtro-tipo" id="filtro-receitas" class="controle-oculto">
+                <input type="radio" name="filtro-tipo" id="filtro-despesas" class="controle-oculto">
 
-                  <tr class="border-b border-zinc-100">
-                    <td class="py-3 px-4 sm:px-5 text-zinc-500 text-nowrap">02/10/2026</td>
-                    <td class="py-3 px-4 sm:px-5 font-semibold text-zinc-800 text-nowrap">PIX para o Fulano</td>
-                    <td class="py-3 px-4 sm:px-5 text-zinc-500">Transferência via PIX</td>
-                    <td class="py-3 px-4 sm:px-5 text-zinc-600">Transferência</td>
-                    <td class="py-3 px-4 sm:px-5 text-nowrap">
-                      <span class="badge-status px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-semibold">Concluída</span>
-                    </td>
-                    <td class="py-3 px-4 sm:px-5 text-right font-semibold text-rose-700 text-nowrap">- R$ 420,00</td>
-                  </tr>
+                <input type="radio" name="filtro-periodo" id="periodo-mes" class="controle-oculto" checked>
+                <input type="radio" name="filtro-periodo" id="periodo-dia" class="controle-oculto">
 
-                  <tr class="border-b border-zinc-100">
-                    <td class="py-3 px-4 sm:px-5 text-zinc-500 text-nowrap">01/10/2026</td>
-                    <td class="py-3 px-4 sm:px-5 font-semibold text-zinc-800 text-nowrap">Netflix</td>
-                    <td class="py-3 px-4 sm:px-5 text-zinc-500">Assinatura Mensal</td>
-                    <td class="py-3 px-4 sm:px-5 text-zinc-600">Serviços</td>
-                    <td class="py-3 px-4 sm:px-5 text-nowrap">
-                      <span class="badge-status px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-semibold">Concluída</span>
-                    </td>
-                    <td class="py-3 px-4 sm:px-5 text-right font-semibold text-rose-700 text-nowrap">- R$ 79,90</td>
-                  </tr>
+                <!-- Pílulas de Filtro (Todas | Receitas | Despesas) -->
+                <div class="barra-filtros flex flex-wrap items-center justify-end gap-2">
+                  <label for="filtro-todas" class="pill-filtro pill-todas px-4 py-2 rounded-full bg-white border border-zinc-200 text-zinc-700 text-xs font-semibold hover:bg-zinc-100 hover:cursor-pointer duration-300 ease-in-out">
+                    Todas
+                  </label>
+                  <label for="filtro-receitas" class="pill-filtro pill-receitas px-4 py-2 rounded-full bg-white border border-zinc-200 text-zinc-700 text-xs font-semibold hover:bg-zinc-100 hover:cursor-pointer duration-300 ease-in-out">
+                    Receitas
+                  </label>
+                  <label for="filtro-despesas" class="pill-filtro pill-despesas px-4 py-2 rounded-full bg-white border border-zinc-200 text-zinc-700 text-xs font-semibold hover:bg-zinc-100 hover:cursor-pointer duration-300 ease-in-out">
+                    Despesas
+                  </label>
+                </div>
 
-                  <tr>
-                    <td class="py-3 px-4 sm:px-5 text-zinc-500 text-nowrap">01/10/2026</td>
-                    <td class="py-3 px-4 sm:px-5 font-semibold text-zinc-800 text-nowrap">Salário Mensal</td>
-                    <td class="py-3 px-4 sm:px-5 text-zinc-500">Salário ref. ao mês 09</td>
-                    <td class="py-3 px-4 sm:px-5 text-zinc-600">Receita</td>
-                    <td class="py-3 px-4 sm:px-5 text-nowrap">
-                      <span class="badge-status px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-semibold">Concluída</span>
-                    </td>
-                    <td class="py-3 px-4 sm:px-5 text-right font-semibold text-emerald-700 text-nowrap">+ R$ 6.480,00</td>
-                  </tr>
-                </tbody>
-                <tfoot>
-                  <tr class="bg-zinc-50 border-t border-zinc-200 text-xs text-zinc-500 font-medium">
-                    <td colspan="6" class="py-3 px-4 sm:px-5">Exibindo 1–6 de 6 transações registradas em Outubro de 2026.</td>
-                  </tr>
-                </tfoot>
-              </table>
-            </div>
-          </section>
-
-          <!-- Formulário de Novo Lançamento (HTML Semântico de Formulários) -->
-          <section id="novo-lancamento" class="card-fintech bg-white rounded-xl border border-zinc-200 p-5 sm:p-6">
-            <h2 class="text-base sm:text-lg font-bold text-zinc-900 mb-4">Nova Transação</h2>
-
-            <form name="form-transacao" id="form-transacao" method="post" action="">
-              <fieldset class="border border-zinc-200 rounded-xl p-4 sm:p-5">
-                <legend class="px-2 text-xs font-semibold uppercase text-zinc-500">Dados do lançamento</legend>
-
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-2">
-                  <div class="flex flex-col gap-1">
-                    <label for="titulo-transacao" class="text-xs font-semibold text-zinc-700">Título</label>
-                    <input
-                      type="text"
-                      name="titulo-transacao"
-                      id="titulo-transacao"
-                      required
-                      minlength="3"
-                      maxlength="60"
-                      placeholder="Ex: Mercado Central"
-                      class="campo-form w-full px-3 py-2 rounded-lg border border-zinc-300 bg-white text-sm text-zinc-900"
-                    >
+                <!-- Barra de Período (< 2026 > | < Outubro > | Mês Atual | Dia Atual) -->
+                <div class="barra-periodo card-fintech bg-white rounded-xl border border-zinc-200 px-4 py-3 flex flex-col md:flex-row md:items-center justify-between gap-3">
+                  <div class="flex items-center gap-2 text-xs font-semibold text-zinc-600">
+                    <span class="text-zinc-400">&lt;</span>
+                    <span>2026</span>
+                    <span class="text-zinc-400">&gt;</span>
                   </div>
 
-                  <div class="flex flex-col gap-1">
-                    <label for="valor-transacao" class="text-xs font-semibold text-zinc-700">Valor (R$)</label>
-                    <input
-                      type="number"
-                      name="valor-transacao"
-                      id="valor-transacao"
-                      required
-                      min="0.01"
-                      step="0.01"
-                      placeholder="Ex: 150.00"
-                      class="campo-form w-full px-3 py-2 rounded-lg border border-zinc-300 bg-white text-sm text-zinc-900"
-                    >
-                  </div>
+                  <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+                    <div class="flex items-center gap-2 text-xs font-semibold text-zinc-600 px-2">
+                      <span class="text-zinc-400">&lt;</span>
+                      <span>Outubro</span>
+                      <span class="text-zinc-400">&gt;</span>
+                    </div>
 
-                  <div class="flex flex-col gap-1">
-                    <label for="tipo-transacao" class="text-xs font-semibold text-zinc-700">Tipo</label>
-                    <select
-                      name="tipo-transacao"
-                      id="tipo-transacao"
-                      required
-                      class="campo-form w-full px-3 py-2 rounded-lg border border-zinc-300 bg-white text-sm text-zinc-900"
-                    >
-                      <option value="" disabled selected>Selecione o tipo...</option>
-                      <option value="despesa">Despesa</option>
-                      <option value="receita">Receita</option>
-                    </select>
-                  </div>
+                    <label for="periodo-mes" class="btn-periodo btn-mes flex items-center gap-2 px-3 py-2 rounded-lg bg-white border border-zinc-200 text-zinc-700 text-xs font-semibold hover:bg-zinc-100 hover:cursor-pointer duration-300 ease-in-out">
+                      <i class="fa-solid fa-calendar-days"></i>
+                      <span>Mês Atual</span>
+                    </label>
 
-                  <div class="flex flex-col gap-1">
-                    <label for="categoria-transacao" class="text-xs font-semibold text-zinc-700">Categoria</label>
-                    <select
-                      name="categoria-transacao"
-                      id="categoria-transacao"
-                      required
-                      class="campo-form w-full px-3 py-2 rounded-lg border border-zinc-300 bg-white text-sm text-zinc-900"
-                    >
-                      <option value="" disabled selected>Selecione uma categoria...</option>
-                      <option value="alimentacao">Alimentação</option>
-                      <option value="transferencia">Transferência</option>
-                      <option value="moradia">Moradia</option>
-                      <option value="servicos">Serviços</option>
-                      <option value="receita">Receita</option>
-                    </select>
-                  </div>
-
-                  <div class="flex flex-col gap-1">
-                    <label for="data-transacao" class="text-xs font-semibold text-zinc-700">Data</label>
-                    <input
-                      type="date"
-                      name="data-transacao"
-                      id="data-transacao"
-                      required
-                      class="campo-form w-full px-3 py-2 rounded-lg border border-zinc-300 bg-white text-sm text-zinc-900"
-                    >
-                  </div>
-
-                  <div class="flex flex-col gap-1">
-                    <label for="descricao-transacao" class="text-xs font-semibold text-zinc-700">Descrição</label>
-                    <input
-                      type="text"
-                      name="descricao-transacao"
-                      id="descricao-transacao"
-                      maxlength="80"
-                      placeholder="Ex: Compra no débito"
-                      class="campo-form w-full px-3 py-2 rounded-lg border border-zinc-300 bg-white text-sm text-zinc-900"
-                    >
+                    <label for="periodo-dia" class="btn-periodo btn-dia flex items-center gap-2 px-3 py-2 rounded-lg bg-white border border-zinc-200 text-zinc-700 text-xs font-semibold hover:bg-zinc-100 hover:cursor-pointer duration-300 ease-in-out">
+                      <i class="fa-solid fa-calendar-day"></i>
+                      <span>Dia Atual</span>
+                    </label>
                   </div>
                 </div>
 
-                <div class="flex flex-wrap justify-end gap-3 mt-5">
-                  <button type="reset" class="px-4 py-2 rounded-lg bg-zinc-100 hover:bg-zinc-200 text-zinc-700 text-xs font-semibold hover:cursor-pointer duration-300 ease-in-out">
-                    Limpar campos
-                  </button>
-                  <button type="submit" class="px-4 py-2 rounded-lg bg-fintech-dark hover:bg-zinc-800 text-white text-xs font-semibold hover:cursor-pointer duration-300 ease-in-out">
-                    Salvar lançamento
-                  </button>
+                <!-- Tabela Semântica de Histórico -->
+                <div class="tabela-card card-fintech bg-white rounded-xl border border-zinc-200 overflow-hidden">
+                  <div class="px-5 py-4 border-b border-zinc-200 flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                      <h2 class="text-base sm:text-lg font-bold text-zinc-900">Histórico de transações</h2>
+                      <p class="text-xs text-zinc-500">Período: Outubro de 2026</p>
+                    </div>
+                    <span class="text-xs text-zinc-400">6 transações • 03/10/2026</span>
+                  </div>
+
+                  <div class="tabela-wrapper">
+                    <table class="tabela-fintech w-full text-left">
+                      <caption>Extrato de movimentações financeiras de Outubro de 2026</caption>
+                      <thead>
+                        <tr class="bg-zinc-50 border-b border-zinc-200 text-xs font-semibold uppercase text-zinc-500">
+                          <th class="py-3 px-4 sm:px-5">Data</th>
+                          <th class="py-3 px-4 sm:px-5">Título</th>
+                          <th class="py-3 px-4 sm:px-5">Descrição</th>
+                          <th class="py-3 px-4 sm:px-5">Categoria</th>
+                          <th class="py-3 px-4 sm:px-5">Status</th>
+                          <th class="py-3 px-4 sm:px-5 text-right">Valor</th>
+                        </tr>
+                      </thead>
+                      <tbody class="text-xs sm:text-sm">
+                        <tr class="row-despesa dia-atual border-b border-zinc-100">
+                          <td class="py-3 px-4 sm:px-5 text-zinc-500 text-nowrap">03/10/2026</td>
+                          <td class="py-3 px-4 sm:px-5 font-semibold text-zinc-800 text-nowrap">Mercado Central</td>
+                          <td class="py-3 px-4 sm:px-5 text-zinc-500">Compra no débito</td>
+                          <td class="py-3 px-4 sm:px-5 text-zinc-600">Alimentação</td>
+                          <td class="py-3 px-4 sm:px-5 text-nowrap">
+                            <span class="badge-status px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-semibold">Concluída</span>
+                          </td>
+                          <td class="py-3 px-4 sm:px-5 text-right font-semibold text-rose-700 text-nowrap">- R$ 186,40</td>
+                        </tr>
+
+                        <tr class="row-receita dia-atual border-b border-zinc-100">
+                          <td class="py-3 px-4 sm:px-5 text-zinc-500 text-nowrap">03/10/2026</td>
+                          <td class="py-3 px-4 sm:px-5 font-semibold text-zinc-800 text-nowrap">PIX do Fulano</td>
+                          <td class="py-3 px-4 sm:px-5 text-zinc-500">Transferência via PIX</td>
+                          <td class="py-3 px-4 sm:px-5 text-zinc-600">Transferência</td>
+                          <td class="py-3 px-4 sm:px-5 text-nowrap">
+                            <span class="badge-status px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-semibold">Concluída</span>
+                          </td>
+                          <td class="py-3 px-4 sm:px-5 text-right font-semibold text-emerald-700 text-nowrap">+ R$ 1.250,00</td>
+                        </tr>
+
+                        <tr class="row-despesa dia-anterior border-b border-zinc-100">
+                          <td class="py-3 px-4 sm:px-5 text-zinc-500 text-nowrap">02/10/2026</td>
+                          <td class="py-3 px-4 sm:px-5 font-semibold text-zinc-800 text-nowrap">Energia Elétrica</td>
+                          <td class="py-3 px-4 sm:px-5 text-zinc-500">Débito automático</td>
+                          <td class="py-3 px-4 sm:px-5 text-zinc-600">Moradia</td>
+                          <td class="py-3 px-4 sm:px-5 text-nowrap">
+                            <span class="badge-status px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-semibold">Concluída</span>
+                          </td>
+                          <td class="py-3 px-4 sm:px-5 text-right font-semibold text-rose-700 text-nowrap">- R$ 342,18</td>
+                        </tr>
+
+                        <tr class="row-despesa dia-anterior border-b border-zinc-100">
+                          <td class="py-3 px-4 sm:px-5 text-zinc-500 text-nowrap">02/10/2026</td>
+                          <td class="py-3 px-4 sm:px-5 font-semibold text-zinc-800 text-nowrap">PIX para o Fulano</td>
+                          <td class="py-3 px-4 sm:px-5 text-zinc-500">Transferência via PIX</td>
+                          <td class="py-3 px-4 sm:px-5 text-zinc-600">Transferência</td>
+                          <td class="py-3 px-4 sm:px-5 text-nowrap">
+                            <span class="badge-status px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-semibold">Concluída</span>
+                          </td>
+                          <td class="py-3 px-4 sm:px-5 text-right font-semibold text-rose-700 text-nowrap">- R$ 420,00</td>
+                        </tr>
+
+                        <tr class="row-despesa dia-anterior border-b border-zinc-100">
+                          <td class="py-3 px-4 sm:px-5 text-zinc-500 text-nowrap">01/10/2026</td>
+                          <td class="py-3 px-4 sm:px-5 font-semibold text-zinc-800 text-nowrap">Netflix</td>
+                          <td class="py-3 px-4 sm:px-5 text-zinc-500">Assinatura Mensal</td>
+                          <td class="py-3 px-4 sm:px-5 text-zinc-600">Serviços</td>
+                          <td class="py-3 px-4 sm:px-5 text-nowrap">
+                            <span class="badge-status px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-semibold">Concluída</span>
+                          </td>
+                          <td class="py-3 px-4 sm:px-5 text-right font-semibold text-rose-700 text-nowrap">- R$ 79,90</td>
+                        </tr>
+
+                        <tr class="row-receita dia-anterior">
+                          <td class="py-3 px-4 sm:px-5 text-zinc-500 text-nowrap">01/10/2026</td>
+                          <td class="py-3 px-4 sm:px-5 font-semibold text-zinc-800 text-nowrap">Salário Mensal</td>
+                          <td class="py-3 px-4 sm:px-5 text-zinc-500">Salário ref. ao mês 09</td>
+                          <td class="py-3 px-4 sm:px-5 text-zinc-600">Receita</td>
+                          <td class="py-3 px-4 sm:px-5 text-nowrap">
+                            <span class="badge-status px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-semibold">Concluída</span>
+                          </td>
+                          <td class="py-3 px-4 sm:px-5 text-right font-semibold text-emerald-700 text-nowrap">+ R$ 6.480,00</td>
+                        </tr>
+                      </tbody>
+                      <tfoot>
+                        <tr class="bg-zinc-50 border-t border-zinc-200 text-xs text-zinc-500 font-medium">
+                          <td colspan="6" class="py-3 px-4 sm:px-5">Exibindo transações registradas em Outubro de 2026.</td>
+                        </tr>
+                      </tfoot>
+                    </table>
+                  </div>
                 </div>
-              </fieldset>
-            </form>
-          </section>
 
-        </div>
-      </main>
+              </section>
 
-      <!-- Rodapé -->
-      <footer id="rodape" class="bg-white border-t border-zinc-200 px-4 sm:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-zinc-500">
-        <p><strong>FinTech</strong> • Gestão Financeira Pessoal</p>
-        <address>Projeto Acadêmico FIAP • Fase 4</address>
-      </footer>
+            </div>
 
+            <!-- VISÃO ALTERNATIVA: RECURSO EM DESENVOLVIMENTO -->
+            <section class="view-desenvolvimento">
+              <article class="card-fintech bg-white rounded-2xl border border-zinc-200 p-8 text-center max-w-md mx-auto mt-6 flex flex-col items-center gap-4">
+                <span class="size-12 rounded-2xl bg-amber-50 border border-amber-200 text-amber-700 text-lg flex items-center justify-center">
+                  <i class="fa-solid fa-screwdriver-wrench"></i>
+                </span>
+
+                <span class="badge-status px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-700 text-xs font-semibold">
+                  Recurso em desenvolvimento
+                </span>
+
+                <h2 class="text-xl font-bold text-zinc-900">
+                  Módulo de <span class="modulo-nome modulo-transacoes">Transações</span><span class="modulo-nome modulo-investimentos">Investimentos</span><span class="modulo-nome modulo-configuracao">Configuração</span>
+                </h2>
+
+                <p class="text-sm text-zinc-500 text-balance">
+                  Esta funcionalidade ainda está em desenvolvimento e estará disponível nas próximas atualizações da plataforma FinTech.
+                </p>
+
+                <label for="rota-home" class="mt-2 px-4 py-2 rounded-lg bg-fintech-dark hover:bg-zinc-800 text-white text-xs font-semibold hover:cursor-pointer duration-300 ease-in-out">
+                  <i class="fa-solid fa-arrow-left"></i> Voltar para Home
+                </label>
+              </article>
+            </section>
+
+          </div>
+        </main>
+
+        <!-- Rodapé -->
+        <footer id="rodape" class="bg-white border-t border-zinc-200 px-4 sm:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-zinc-500">
+          <p><strong>FinTech</strong> • Gestão Financeira Pessoal</p>
+          <address>Projeto Acadêmico FIAP</address>
+        </footer>
+
+      </div>
     </div>
   </div>
 
