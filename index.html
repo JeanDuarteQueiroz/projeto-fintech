@@ -68,20 +68,18 @@
     </aside>
 
     <!-- Área Direita -->
-    <div class="flex-1 flex flex-col">
+    <div class="flex-1 flex flex-col min-w-0">
 
       <!-- Topbar -->
-      <header class="topbar-panel h-16 bg-white border-b border-zinc-200 px-4 sm:px-8 flex items-center justify-between sticky top-0 z-10">
-        <div class="flex items-center gap-2 lg:hidden">
+      <header class="topbar-panel h-16 bg-white border-b border-zinc-200 px-4 sm:px-8 flex items-center justify-between gap-3 sticky top-0 z-30">
+        <div class="flex items-center gap-2 lg:hidden shrink-0">
           <span class="brand-title text-lg font-bold tracking-tight text-zinc-900">FinTech</span>
         </div>
 
-        <div class="hidden lg:block"></div>
-
-        <!-- Controles do Cabeçalho: Privacidade, Tema Escuro e Perfil -->
-        <div class="flex items-center gap-2.5">
+        <!-- Controles fixados à direita: Borrar Valores, Modo Escuro e Usuário -->
+        <div class="ml-auto flex items-center gap-1.5 sm:gap-2.5 shrink-0">
           <!-- Botão Ocultar/Mostrar Saldos -->
-          <label for="toggle-privacidade" title="Ocultar ou mostrar valores" class="icon-btn w-9 h-9 rounded-full border border-zinc-200 bg-zinc-50 hover:bg-zinc-100 text-zinc-600 flex items-center justify-center cursor-pointer select-none transition">
+          <label for="toggle-privacidade" title="Ocultar ou mostrar valores" class="icon-btn w-9 h-9 rounded-full border border-zinc-200 bg-zinc-50 hover:bg-zinc-100 text-zinc-600 flex items-center justify-center cursor-pointer select-none transition shrink-0">
             <svg class="icone-olho-aberto w-4 h-4" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
               <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
@@ -91,8 +89,8 @@
             </svg>
           </label>
 
-          <!-- Botão Modo Escuro (Lua / Sol do protótipo) -->
-          <label for="toggle-tema" title="Alternar tema claro/escuro" class="icon-btn w-9 h-9 rounded-full border border-zinc-200 bg-zinc-50 hover:bg-zinc-100 text-zinc-600 flex items-center justify-center cursor-pointer select-none transition">
+          <!-- Botão Modo Escuro (Lua / Sol) -->
+          <label for="toggle-tema" title="Alternar tema claro/escuro" class="icon-btn w-9 h-9 rounded-full border border-zinc-200 bg-zinc-50 hover:bg-zinc-100 text-zinc-600 flex items-center justify-center cursor-pointer select-none transition shrink-0">
             <svg class="icone-lua w-4 h-4" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
             </svg>
@@ -102,8 +100,8 @@
           </label>
 
           <!-- Perfil Jean Duarte Q. -->
-          <div class="surface-subtle flex items-center gap-2 px-3.5 py-1.5 rounded-lg border border-zinc-200 bg-zinc-50 text-xs sm:text-sm font-medium text-zinc-700">
-            <svg class="w-4 h-4 text-zinc-500" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <div class="surface-subtle flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3.5 py-1.5 rounded-lg border border-zinc-200 bg-zinc-50 text-xs sm:text-sm font-medium text-zinc-700 whitespace-nowrap">
+            <svg class="w-4 h-4 text-zinc-500 shrink-0" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
             </svg>
             <span>Jean Duarte Q.</span>
@@ -161,14 +159,14 @@
 
           <!-- Barra de Período (< 2026 > | < Outubro > | Mês Atual | Dia Atual) -->
           <div class="barra-periodo surface-card bg-white rounded-xl border border-zinc-200 px-4 py-3 flex flex-col md:flex-row md:items-center justify-between gap-3 shadow-xs">
-            <div class="flex items-center gap-2 text-xs font-medium text-zinc-600">
+            <div class="flex items-center gap-2 text-xs font-medium text-zinc-500">
               <span class="text-zinc-400">&lt;</span>
               <span>2026</span>
               <span class="text-zinc-400">&gt;</span>
             </div>
 
             <div class="flex flex-wrap items-center gap-2 sm:gap-3">
-              <div class="flex items-center gap-2 text-xs font-medium text-zinc-700 px-2">
+              <div class="flex items-center gap-2 text-xs font-medium text-zinc-500 px-2">
                 <span class="text-zinc-400">&lt;</span>
                 <span>Outubro</span>
                 <span class="text-zinc-400">&gt;</span>
@@ -192,10 +190,10 @@
 
           <!-- Card Histórico de Transações -->
           <div class="tabela-card surface-card bg-white rounded-xl border border-zinc-200 shadow-xs overflow-hidden">
-            <div class="px-5 py-4 border-b border-zinc-100 flex flex-wrap items-center justify-between gap-2">
+            <div class="card-divider px-5 py-4 border-b border-zinc-100 flex flex-wrap items-center justify-between gap-2">
               <div class="flex items-center gap-3">
                 <h2 class="card-value text-base font-bold text-zinc-900">Histórico de transações</h2>
-                <label for="modal-transacao" class="px-2.5 py-1 rounded-md bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-medium cursor-pointer select-none transition">
+                <label for="modal-transacao" class="btn-primary px-2.5 py-1 rounded-md bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-medium cursor-pointer select-none transition">
                   + Nova
                 </label>
               </div>
@@ -206,108 +204,108 @@
               <table class="w-full text-left border-collapse">
                 <thead>
                   <tr class="table-head bg-zinc-50 border-b border-zinc-100 text-[11px] font-semibold uppercase tracking-wider text-zinc-400">
-                    <th class="py-3 px-5">Data</th>
-                    <th class="py-3 px-5">Título</th>
-                    <th class="py-3 px-5 hidden md:table-cell">Descrição</th>
-                    <th class="py-3 px-5 hidden sm:table-cell">Categoria</th>
-                    <th class="py-3 px-5">Status</th>
-                    <th class="py-3 px-5 text-right">Valor</th>
+                    <th class="py-3 px-4 sm:px-5">Data</th>
+                    <th class="py-3 px-4 sm:px-5">Título</th>
+                    <th class="py-3 px-4 sm:px-5 hidden md:table-cell">Descrição</th>
+                    <th class="py-3 px-4 sm:px-5 hidden sm:table-cell">Categoria</th>
+                    <th class="py-3 px-4 sm:px-5">Status</th>
+                    <th class="py-3 px-4 sm:px-5 text-right">Valor</th>
                   </tr>
                 </thead>
-                <tbody class="divide-y divide-zinc-100 text-xs sm:text-sm">
+                <tbody class="table-body divide-y divide-zinc-100 text-xs sm:text-sm">
                   <tr class="row-despesa dia-atual table-row-item hover:bg-zinc-50 transition">
-                    <td class="py-3.5 px-5 text-zinc-500 whitespace-nowrap">03/10/2026</td>
-                    <td class="row-title py-3.5 px-5 font-semibold text-zinc-800 whitespace-nowrap">Mercado Central</td>
-                    <td class="py-3.5 px-5 text-zinc-400 hidden md:table-cell">Compra no débito</td>
-                    <td class="py-3.5 px-5 text-zinc-500 hidden sm:table-cell">Alimentação</td>
-                    <td class="py-3.5 px-5 whitespace-nowrap">
-                      <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-medium">
+                    <td class="py-3.5 px-4 sm:px-5 text-zinc-500 whitespace-nowrap">03/10/2026</td>
+                    <td class="row-title py-3.5 px-4 sm:px-5 font-semibold text-zinc-800 whitespace-nowrap">Mercado Central</td>
+                    <td class="py-3.5 px-4 sm:px-5 text-zinc-400 hidden md:table-cell">Compra no débito</td>
+                    <td class="py-3.5 px-4 sm:px-5 text-zinc-500 hidden sm:table-cell">Alimentação</td>
+                    <td class="py-3.5 px-4 sm:px-5 whitespace-nowrap">
+                      <span class="status-badge inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-medium">
                         <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
                         Concluída
                       </span>
                     </td>
-                    <td class="row-title valor-sensivel py-3.5 px-5 text-right font-semibold text-zinc-800 tabular-nums whitespace-nowrap">- R$ 186,40</td>
+                    <td class="row-title valor-sensivel py-3.5 px-4 sm:px-5 text-right font-semibold text-zinc-800 tabular-nums whitespace-nowrap">- R$ 186,40</td>
                   </tr>
 
                   <tr class="row-receita dia-atual table-row-item hover:bg-zinc-50 transition">
-                    <td class="py-3.5 px-5 text-zinc-500 whitespace-nowrap">03/10/2026</td>
-                    <td class="row-title py-3.5 px-5 font-semibold text-zinc-800 whitespace-nowrap">PIX do Fulano</td>
-                    <td class="py-3.5 px-5 text-zinc-400 hidden md:table-cell">Transferência via PIX</td>
-                    <td class="py-3.5 px-5 text-zinc-500 hidden sm:table-cell">Transferência</td>
-                    <td class="py-3.5 px-5 whitespace-nowrap">
-                      <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-medium">
+                    <td class="py-3.5 px-4 sm:px-5 text-zinc-500 whitespace-nowrap">03/10/2026</td>
+                    <td class="row-title py-3.5 px-4 sm:px-5 font-semibold text-zinc-800 whitespace-nowrap">PIX do Fulano</td>
+                    <td class="py-3.5 px-4 sm:px-5 text-zinc-400 hidden md:table-cell">Transferência via PIX</td>
+                    <td class="py-3.5 px-4 sm:px-5 text-zinc-500 hidden sm:table-cell">Transferência</td>
+                    <td class="py-3.5 px-4 sm:px-5 whitespace-nowrap">
+                      <span class="status-badge inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-medium">
                         <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
                         Concluída
                       </span>
                     </td>
-                    <td class="row-title valor-sensivel py-3.5 px-5 text-right font-semibold text-zinc-800 tabular-nums whitespace-nowrap">+ R$ 1.250,00</td>
+                    <td class="row-title valor-sensivel py-3.5 px-4 sm:px-5 text-right font-semibold text-zinc-800 tabular-nums whitespace-nowrap">+ R$ 1.250,00</td>
                   </tr>
 
                   <tr class="row-despesa dia-anterior table-row-item hover:bg-zinc-50 transition">
-                    <td class="py-3.5 px-5 text-zinc-500 whitespace-nowrap">02/10/2026</td>
-                    <td class="row-title py-3.5 px-5 font-semibold text-zinc-800 whitespace-nowrap">Energia Elétrica</td>
-                    <td class="py-3.5 px-5 text-zinc-400 hidden md:table-cell">Débito automático</td>
-                    <td class="py-3.5 px-5 text-zinc-500 hidden sm:table-cell">Moradia</td>
-                    <td class="py-3.5 px-5 whitespace-nowrap">
-                      <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-medium">
+                    <td class="py-3.5 px-4 sm:px-5 text-zinc-500 whitespace-nowrap">02/10/2026</td>
+                    <td class="row-title py-3.5 px-4 sm:px-5 font-semibold text-zinc-800 whitespace-nowrap">Energia Elétrica</td>
+                    <td class="py-3.5 px-4 sm:px-5 text-zinc-400 hidden md:table-cell">Débito automático</td>
+                    <td class="py-3.5 px-4 sm:px-5 text-zinc-500 hidden sm:table-cell">Moradia</td>
+                    <td class="py-3.5 px-4 sm:px-5 whitespace-nowrap">
+                      <span class="status-badge inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-medium">
                         <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
                         Concluída
                       </span>
                     </td>
-                    <td class="row-title valor-sensivel py-3.5 px-5 text-right font-semibold text-zinc-800 tabular-nums whitespace-nowrap">- R$ 342,18</td>
+                    <td class="row-title valor-sensivel py-3.5 px-4 sm:px-5 text-right font-semibold text-zinc-800 tabular-nums whitespace-nowrap">- R$ 342,18</td>
                   </tr>
 
                   <tr class="row-despesa dia-anterior table-row-item hover:bg-zinc-50 transition">
-                    <td class="py-3.5 px-5 text-zinc-500 whitespace-nowrap">02/10/2026</td>
-                    <td class="row-title py-3.5 px-5 font-semibold text-zinc-800 whitespace-nowrap">PIX para o Fulano</td>
-                    <td class="py-3.5 px-5 text-zinc-400 hidden md:table-cell">Transferência via PIX</td>
-                    <td class="py-3.5 px-5 text-zinc-500 hidden sm:table-cell">Transferência</td>
-                    <td class="py-3.5 px-5 whitespace-nowrap">
-                      <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-medium">
+                    <td class="py-3.5 px-4 sm:px-5 text-zinc-500 whitespace-nowrap">02/10/2026</td>
+                    <td class="row-title py-3.5 px-4 sm:px-5 font-semibold text-zinc-800 whitespace-nowrap">PIX para o Fulano</td>
+                    <td class="py-3.5 px-4 sm:px-5 text-zinc-400 hidden md:table-cell">Transferência via PIX</td>
+                    <td class="py-3.5 px-4 sm:px-5 text-zinc-500 hidden sm:table-cell">Transferência</td>
+                    <td class="py-3.5 px-4 sm:px-5 whitespace-nowrap">
+                      <span class="status-badge inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-medium">
                         <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
                         Concluída
                       </span>
                     </td>
-                    <td class="row-title valor-sensivel py-3.5 px-5 text-right font-semibold text-zinc-800 tabular-nums whitespace-nowrap">- R$ 420,00</td>
+                    <td class="row-title valor-sensivel py-3.5 px-4 sm:px-5 text-right font-semibold text-zinc-800 tabular-nums whitespace-nowrap">- R$ 420,00</td>
                   </tr>
 
                   <tr class="row-despesa dia-anterior table-row-item hover:bg-zinc-50 transition">
-                    <td class="py-3.5 px-5 text-zinc-500 whitespace-nowrap">01/10/2026</td>
-                    <td class="row-title py-3.5 px-5 font-semibold text-zinc-800 whitespace-nowrap">Netflix</td>
-                    <td class="py-3.5 px-5 text-zinc-400 hidden md:table-cell">Assinatura Mensal</td>
-                    <td class="py-3.5 px-5 text-zinc-500 hidden sm:table-cell">Serviços</td>
-                    <td class="py-3.5 px-5 whitespace-nowrap">
-                      <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-medium">
+                    <td class="py-3.5 px-4 sm:px-5 text-zinc-500 whitespace-nowrap">01/10/2026</td>
+                    <td class="row-title py-3.5 px-4 sm:px-5 font-semibold text-zinc-800 whitespace-nowrap">Netflix</td>
+                    <td class="py-3.5 px-4 sm:px-5 text-zinc-400 hidden md:table-cell">Assinatura Mensal</td>
+                    <td class="py-3.5 px-4 sm:px-5 text-zinc-500 hidden sm:table-cell">Serviços</td>
+                    <td class="py-3.5 px-4 sm:px-5 whitespace-nowrap">
+                      <span class="status-badge inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-medium">
                         <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
                         Concluída
                       </span>
                     </td>
-                    <td class="row-title valor-sensivel py-3.5 px-5 text-right font-semibold text-zinc-800 tabular-nums whitespace-nowrap">- R$ 79,90</td>
+                    <td class="row-title valor-sensivel py-3.5 px-4 sm:px-5 text-right font-semibold text-zinc-800 tabular-nums whitespace-nowrap">- R$ 79,90</td>
                   </tr>
 
                   <tr class="row-receita dia-anterior table-row-item hover:bg-zinc-50 transition">
-                    <td class="py-3.5 px-5 text-zinc-500 whitespace-nowrap">01/10/2026</td>
-                    <td class="row-title py-3.5 px-5 font-semibold text-zinc-800 whitespace-nowrap">Salário Mensal</td>
-                    <td class="py-3.5 px-5 text-zinc-400 hidden md:table-cell">Salário ref. ao mês 09</td>
-                    <td class="py-3.5 px-5 text-zinc-500 hidden sm:table-cell">Receita</td>
-                    <td class="py-3.5 px-5 whitespace-nowrap">
-                      <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-medium">
+                    <td class="py-3.5 px-4 sm:px-5 text-zinc-500 whitespace-nowrap">01/10/2026</td>
+                    <td class="row-title py-3.5 px-4 sm:px-5 font-semibold text-zinc-800 whitespace-nowrap">Salário Mensal</td>
+                    <td class="py-3.5 px-4 sm:px-5 text-zinc-400 hidden md:table-cell">Salário ref. ao mês 09</td>
+                    <td class="py-3.5 px-4 sm:px-5 text-zinc-500 hidden sm:table-cell">Receita</td>
+                    <td class="py-3.5 px-4 sm:px-5 whitespace-nowrap">
+                      <span class="status-badge inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-medium">
                         <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
                         Concluída
                       </span>
                     </td>
-                    <td class="row-title valor-sensivel py-3.5 px-5 text-right font-semibold text-zinc-800 tabular-nums whitespace-nowrap">+ R$ 6.480,00</td>
+                    <td class="row-title valor-sensivel py-3.5 px-4 sm:px-5 text-right font-semibold text-zinc-800 tabular-nums whitespace-nowrap">+ R$ 6.480,00</td>
                   </tr>
                 </tbody>
               </table>
             </div>
 
             <!-- Rodapé de Paginação -->
-            <div class="px-5 py-3.5 border-t border-zinc-100 flex items-center justify-between text-xs text-zinc-400">
+            <div class="card-divider-top px-5 py-3.5 border-t border-zinc-100 flex items-center justify-between text-xs text-zinc-400">
               <span>Exibindo 1-6 de 6</span>
               <div class="flex items-center gap-1.5">
                 <span class="px-1.5 py-1 text-zinc-400">&lt;</span>
-                <span class="w-7 h-7 rounded-md bg-zinc-900 text-white font-semibold flex items-center justify-center">1</span>
+                <span class="page-active w-7 h-7 rounded-md bg-zinc-900 text-white font-semibold flex items-center justify-center">1</span>
                 <span class="px-1.5 py-1 text-zinc-400">&gt;</span>
               </div>
             </div>
@@ -320,25 +318,25 @@
     <!-- Modal Nova Transação (100% offline em CSS puro) -->
     <div class="modal-overlay fixed inset-0 bg-zinc-900/60 z-50 items-center justify-center p-4">
       <div class="surface-card bg-white rounded-2xl max-w-md w-full p-6 border border-zinc-200 shadow-xl space-y-4">
-        <div class="flex items-center justify-between border-b border-zinc-100 pb-3">
+        <div class="card-divider flex items-center justify-between border-b border-zinc-100 pb-3">
           <h3 class="card-value text-base font-bold text-zinc-900">Nova Transação</h3>
-          <label for="modal-transacao" class="text-zinc-400 hover:text-zinc-900 text-xl font-bold cursor-pointer px-2">×</label>
+          <label for="modal-transacao" class="modal-close text-zinc-400 hover:text-zinc-900 text-xl font-bold cursor-pointer px-2 transition">×</label>
         </div>
 
         <form class="space-y-4">
           <div>
-            <label class="block text-xs font-semibold text-zinc-600 mb-1">Título</label>
-            <input type="text" placeholder="Ex.: Mercado Central" class="w-full px-3 py-2 rounded-lg border border-zinc-300 text-sm" />
+            <label class="form-label block text-xs font-semibold text-zinc-600 mb-1">Título</label>
+            <input type="text" placeholder="Ex.: Mercado Central" class="form-control w-full px-3 py-2 rounded-lg border border-zinc-300 text-sm bg-white text-zinc-900" />
           </div>
 
           <div class="grid grid-cols-2 gap-3">
             <div>
-              <label class="block text-xs font-semibold text-zinc-600 mb-1">Valor (R$)</label>
-              <input type="text" placeholder="0,00" class="w-full px-3 py-2 rounded-lg border border-zinc-300 text-sm" />
+              <label class="form-label block text-xs font-semibold text-zinc-600 mb-1">Valor (R$)</label>
+              <input type="text" placeholder="0,00" class="form-control w-full px-3 py-2 rounded-lg border border-zinc-300 text-sm bg-white text-zinc-900" />
             </div>
             <div>
-              <label class="block text-xs font-semibold text-zinc-600 mb-1">Tipo</label>
-              <select class="w-full px-3 py-2 rounded-lg border border-zinc-300 text-sm bg-white">
+              <label class="form-label block text-xs font-semibold text-zinc-600 mb-1">Tipo</label>
+              <select class="form-control w-full px-3 py-2 rounded-lg border border-zinc-300 text-sm bg-white text-zinc-900">
                 <option>Despesa</option>
                 <option>Receita</option>
               </select>
@@ -346,8 +344,8 @@
           </div>
 
           <div>
-            <label class="block text-xs font-semibold text-zinc-600 mb-1">Categoria</label>
-            <select class="w-full px-3 py-2 rounded-lg border border-zinc-300 text-sm bg-white">
+            <label class="form-label block text-xs font-semibold text-zinc-600 mb-1">Categoria</label>
+            <select class="form-control w-full px-3 py-2 rounded-lg border border-zinc-300 text-sm bg-white text-zinc-900">
               <option>Alimentação</option>
               <option>Transferência</option>
               <option>Moradia</option>
@@ -357,10 +355,10 @@
           </div>
 
           <div class="flex justify-end gap-2 pt-2">
-            <label for="modal-transacao" class="px-4 py-2 rounded-lg bg-zinc-100 hover:bg-zinc-200 text-zinc-700 text-xs font-medium cursor-pointer">
+            <label for="modal-transacao" class="btn-cancel px-4 py-2 rounded-lg bg-zinc-100 hover:bg-zinc-200 text-zinc-700 text-xs font-medium cursor-pointer transition">
               Cancelar
             </label>
-            <label for="modal-transacao" class="px-4 py-2 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-medium cursor-pointer">
+            <label for="modal-transacao" class="btn-primary px-4 py-2 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-medium cursor-pointer transition">
               Salvar lançamento
             </label>
           </div>
@@ -369,11 +367,11 @@
     </div>
 
     <!-- Navegação Mobile Inferior -->
-    <nav class="mobile-bar lg:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-zinc-200 px-6 py-3 flex justify-between items-center text-xs font-medium text-zinc-500 z-40">
-      <a href="#home" class="text-zinc-900 font-semibold">Home</a>
-      <a href="#transacoes" class="hover:text-zinc-900">Transações</a>
-      <a href="#transacoes" class="hover:text-zinc-900">Investimentos</a>
-      <a href="#home" class="hover:text-zinc-900">Configuração</a>
+    <nav class="mobile-bar lg:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-zinc-200 px-3 py-2 flex justify-around items-center text-xs font-medium z-40">
+      <a href="#home" class="mobile-link-active px-3 py-1.5 rounded-lg font-semibold transition">Home</a>
+      <a href="#transacoes" class="mobile-link px-3 py-1.5 rounded-lg transition">Transações</a>
+      <a href="#transacoes" class="mobile-link px-3 py-1.5 rounded-lg transition">Investimentos</a>
+      <a href="#home" class="mobile-link px-3 py-1.5 rounded-lg transition">Configuração</a>
     </nav>
 
   </div>

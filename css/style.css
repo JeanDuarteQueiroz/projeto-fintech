@@ -1,4 +1,4 @@
-/* Identidade Visual e Interações Offline FinTech - Etapa 3 */
+/* Identidade Visual e Interações Offline FinTech */
 html {
   scroll-behavior: smooth;
 }
@@ -14,6 +14,23 @@ body {
 .card-elevate:hover {
   transform: translateY(-2px);
   box-shadow: 0 8px 20px -6px rgba(24, 24, 27, 0.08);
+}
+
+/* Navegação Mobile Inferior - Modo Claro */
+.mobile-bar .mobile-link {
+  color: #52525b;
+}
+
+.mobile-bar .mobile-link:hover,
+.mobile-bar .mobile-link:focus,
+.mobile-bar .mobile-link:active {
+  background-color: #f4f4f5;
+  color: #18181b;
+}
+
+.mobile-bar .mobile-link-active {
+  background-color: #52525b;
+  color: #ffffff;
 }
 
 /* 1. Interação: Modo Privacidade (Ocultar / Mostrar valores) */
@@ -39,6 +56,11 @@ body {
 }
 
 /* 2. Interação: Filtro de Tipo (Todas / Receitas / Despesas) */
+.pill-filtro:hover,
+.btn-periodo:hover {
+  background-color: #f4f4f5;
+}
+
 #filtro-todas:checked ~ .barra-filtros label[for="filtro-todas"],
 #filtro-receitas:checked ~ .barra-filtros label[for="filtro-receitas"],
 #filtro-despesas:checked ~ .barra-filtros label[for="filtro-despesas"] {
@@ -76,7 +98,7 @@ body {
   display: flex;
 }
 
-/* 5. Interação: Tema Escuro (Dark Mode no ícone de Lua) */
+/* 5. Interação: Tema Escuro (Dark Mode) */
 .icone-sol {
   display: none;
 }
@@ -109,6 +131,13 @@ body {
   color: #e4e4e7;
 }
 
+#toggle-tema:checked ~ .app-shell .icon-btn:hover,
+#toggle-tema:checked ~ .app-shell .pill-filtro:hover,
+#toggle-tema:checked ~ .app-shell .btn-periodo:hover {
+  background-color: #27272a;
+  color: #ffffff;
+}
+
 #toggle-tema:checked ~ .app-shell .brand-title,
 #toggle-tema:checked ~ .app-shell .card-value,
 #toggle-tema:checked ~ .app-shell .row-title {
@@ -131,6 +160,64 @@ body {
   border-color: #3f3f46;
 }
 
-#toggle-tema:checked ~ .app-shell .sidebar-divider {
+#toggle-tema:checked ~ .app-shell .sidebar-divider,
+#toggle-tema:checked ~ .app-shell .card-divider,
+#toggle-tema:checked ~ .app-shell .card-divider-top,
+#toggle-tema:checked ~ .app-shell .table-body > * + * {
   border-color: #27272a;
+}
+
+#toggle-tema:checked ~ .app-shell .status-badge {
+  background-color: rgba(16, 185, 129, 0.16);
+  color: #34d399;
+}
+
+#toggle-tema:checked ~ .app-shell .page-active,
+#toggle-tema:checked ~ .app-shell .btn-primary {
+  background-color: #3f3f46;
+  color: #ffffff;
+}
+
+#toggle-tema:checked ~ .app-shell .btn-primary:hover {
+  background-color: #52525b;
+}
+
+#toggle-tema:checked ~ .app-shell .btn-cancel {
+  background-color: #27272a;
+  color: #e4e4e7;
+}
+
+#toggle-tema:checked ~ .app-shell .btn-cancel:hover {
+  background-color: #3f3f46;
+}
+
+#toggle-tema:checked ~ .app-shell .form-label {
+  color: #d4d4d8;
+}
+
+#toggle-tema:checked ~ .app-shell .form-control {
+  background-color: #27272a;
+  border-color: #3f3f46;
+  color: #f4f4f5;
+}
+
+#toggle-tema:checked ~ .app-shell .modal-close:hover {
+  color: #ffffff;
+}
+
+/* Navegação Mobile Inferior - Modo Escuro (Alto Contraste) */
+#toggle-tema:checked ~ .app-shell .mobile-bar .mobile-link {
+  color: #a1a1aa;
+}
+
+#toggle-tema:checked ~ .app-shell .mobile-bar .mobile-link:hover,
+#toggle-tema:checked ~ .app-shell .mobile-bar .mobile-link:focus,
+#toggle-tema:checked ~ .app-shell .mobile-bar .mobile-link:active {
+  background-color: #27272a;
+  color: #ffffff;
+}
+
+#toggle-tema:checked ~ .app-shell .mobile-bar .mobile-link-active {
+  background-color: #3f3f46;
+  color: #ffffff;
 }
