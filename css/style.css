@@ -16,7 +16,15 @@ body {
   box-shadow: 0 8px 20px -6px rgba(24, 24, 27, 0.08);
 }
 
-/* Navegação Mobile Inferior - Modo Claro */
+/* Navegação Desktop e Mobile - Estado Ativo por Rota */
+#rota-home:checked ~ .app-shell .nav-home,
+#rota-transacoes:checked ~ .app-shell .nav-transacoes,
+#rota-investimentos:checked ~ .app-shell .nav-investimentos,
+#rota-configuracao:checked ~ .app-shell .nav-configuracao {
+  background-color: #52525b;
+  color: #ffffff;
+}
+
 .mobile-bar .mobile-link {
   color: #52525b;
 }
@@ -28,23 +36,55 @@ body {
   color: #18181b;
 }
 
-.mobile-bar .mobile-link-active {
+#rota-home:checked ~ .app-shell .mobile-home,
+#rota-transacoes:checked ~ .app-shell .mobile-transacoes,
+#rota-investimentos:checked ~ .app-shell .mobile-investimentos,
+#rota-configuracao:checked ~ .app-shell .mobile-configuracao {
   background-color: #52525b;
   color: #ffffff;
+  font-weight: 600;
 }
 
-/* 1. Interação: Modo Privacidade (Ocultar / Mostrar valores) */
-.icone-olho-fechado {
+/* Exibição da Tela "Recurso em desenvolvimento" */
+.view-em-desenvolvimento,
+.titulo-modulo {
   display: none;
 }
 
-.valor-sensivel {
-  transition: filter 0.2s ease;
+#rota-transacoes:checked ~ .app-shell .view-home,
+#rota-investimentos:checked ~ .app-shell .view-home,
+#rota-configuracao:checked ~ .app-shell .view-home {
+  display: none;
 }
 
-#toggle-privacidade:checked ~ .app-shell .valor-sensivel {
-  filter: blur(6px);
-  user-select: none;
+#rota-transacoes:checked ~ .app-shell .view-em-desenvolvimento,
+#rota-investimentos:checked ~ .app-shell .view-em-desenvolvimento,
+#rota-configuracao:checked ~ .app-shell .view-em-desenvolvimento {
+  display: block;
+}
+
+#rota-transacoes:checked ~ .app-shell .titulo-transacoes,
+#rota-investimentos:checked ~ .app-shell .titulo-investimentos,
+#rota-configuracao:checked ~ .app-shell .titulo-configuracao {
+  display: inline;
+}
+
+/* 1. Interação: Modo Privacidade (Criptografado com Asteriscos) */
+.icone-olho-fechado,
+.valor-mascara {
+  display: none;
+}
+
+.valor-mascara {
+  letter-spacing: 0.08em;
+}
+
+#toggle-privacidade:checked ~ .app-shell .valor-real {
+  display: none;
+}
+
+#toggle-privacidade:checked ~ .app-shell .valor-mascara {
+  display: inline;
 }
 
 #toggle-privacidade:checked ~ .app-shell .icone-olho-aberto {
@@ -145,13 +185,23 @@ body {
 }
 
 #toggle-tema:checked ~ .app-shell .card-label,
-#toggle-tema:checked ~ .app-shell .nav-link {
+#toggle-tema:checked ~ .app-shell .nav-link,
+#toggle-tema:checked ~ .app-shell .nav-item {
   color: #a1a1aa;
 }
 
 #toggle-tema:checked ~ .app-shell .nav-link:hover,
+#toggle-tema:checked ~ .app-shell .nav-item:hover,
 #toggle-tema:checked ~ .app-shell .table-row-item:hover {
   background-color: #27272a;
+  color: #ffffff;
+}
+
+#toggle-tema:checked ~ #rota-home:checked ~ .app-shell .nav-home,
+#toggle-tema:checked ~ #rota-transacoes:checked ~ .app-shell .nav-transacoes,
+#toggle-tema:checked ~ #rota-investimentos:checked ~ .app-shell .nav-investimentos,
+#toggle-tema:checked ~ #rota-configuracao:checked ~ .app-shell .nav-configuracao {
+  background-color: #3f3f46;
   color: #ffffff;
 }
 
@@ -170,6 +220,13 @@ body {
 #toggle-tema:checked ~ .app-shell .status-badge {
   background-color: rgba(16, 185, 129, 0.16);
   color: #34d399;
+}
+
+#toggle-tema:checked ~ .app-shell .dev-icon-box,
+#toggle-tema:checked ~ .app-shell .dev-badge {
+  background-color: rgba(245, 158, 11, 0.16);
+  border-color: rgba(245, 158, 11, 0.35);
+  color: #fbbf24;
 }
 
 #toggle-tema:checked ~ .app-shell .page-active,
@@ -205,7 +262,7 @@ body {
   color: #ffffff;
 }
 
-/* Navegação Mobile Inferior - Modo Escuro (Alto Contraste) */
+/* Navegação Mobile Inferior - Modo Escuro */
 #toggle-tema:checked ~ .app-shell .mobile-bar .mobile-link {
   color: #a1a1aa;
 }
@@ -217,7 +274,10 @@ body {
   color: #ffffff;
 }
 
-#toggle-tema:checked ~ .app-shell .mobile-bar .mobile-link-active {
+#toggle-tema:checked ~ #rota-home:checked ~ .app-shell .mobile-home,
+#toggle-tema:checked ~ #rota-transacoes:checked ~ .app-shell .mobile-transacoes,
+#toggle-tema:checked ~ #rota-investimentos:checked ~ .app-shell .mobile-investimentos,
+#toggle-tema:checked ~ #rota-configuracao:checked ~ .app-shell .mobile-configuracao {
   background-color: #3f3f46;
   color: #ffffff;
 }
