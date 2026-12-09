@@ -1,0 +1,12 @@
+{
+  "name": "fintech-fiap",
+  "version": "1.0.0",
+  "description": "Tela do projeto FinTech - Fase 4 FIAP",
+  "scripts": {
+    "build": "npx @tailwindcss/cli -i ./src/input.css -o ./css/tailwind.css --watch"
+  },
+  "dependencies": {
+    "@tailwindcss/cli": "^4.1.18",
+    "tailwindcss": "^4.1.18"
+  }
+}
