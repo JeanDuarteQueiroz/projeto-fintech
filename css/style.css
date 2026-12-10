@@ -1,35 +1,205 @@
 :root {
   --color-zinc-900: #18181b;
+  --color-zinc-800: #27272a;
   --color-zinc-500: #71717a;
   --color-zinc-200: #e4e4e7;
+  --color-zinc-100: #f4f4f5;
   --color-row-hover: #fafafa;
+  --color-danger-bg: #fff1f2;
+  --color-danger-text: #be123c;
 }
 
 .nav-lista {
   list-style: none;
 }
 
-.link-menu {
-  text-decoration: none;
-}
-
 .logo-texto {
   letter-spacing: 0.5px;
 }
 
+/* Mobile First: sidebar oculta e topo compacto com hambúrguer visível */
 .sidebar {
+  display: none;
   flex-shrink: 0;
-  border-bottom: 1px solid var(--color-zinc-200);
 }
 
 .sidebar-rodape {
   flex-shrink: 0;
 }
 
-/* Efeito visual ao clicar/focar nos menus e filtros */
+.topbar {
+  position: relative;
+  z-index: 10;
+}
+
+.header-mobile-esquerda {
+  display: flex;
+}
+
+.header-desktop-titulo {
+  display: none;
+}
+
+.titulo-pagina-mobile {
+  display: block;
+}
+
+/* Menu Hambúrguer Mobile */
+.menu-mobile {
+  position: relative;
+}
+
+.menu-mobile-btn {
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--color-zinc-200);
+  background-color: #fafafa;
+  color: var(--color-zinc-900);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: .25s;
+}
+
+.menu-mobile-btn:hover {
+  background-color: var(--color-zinc-100);
+  border-color: var(--color-zinc-900);
+}
+
+.menu-mobile-btn:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--color-zinc-900);
+}
+
+.menu-dropdown-wrap {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 240px;
+  padding-top: 8px;
+  z-index: 20;
+}
+
+.menu-mobile:hover .menu-dropdown-wrap {
+  display: block;
+}
+
+.menu-dropdown {
+  background-color: #ffffff;
+  border: 1px solid var(--color-zinc-200);
+  border-radius: 12px;
+  padding: 12px;
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
+}
+
+/* Evita que a tabela estoure a largura horizontal em dispositivos móveis */
+.conteudo-shell,
+.area-scroll {
+  min-width: 0;
+}
+
+/* Menus com alvo de toque mínimo de 44px, hover e clique */
+.link-menu {
+  text-decoration: none;
+  min-height: 44px;
+  border-left: 3px solid transparent;
+  transition: .25s;
+}
+
+.link-menu i {
+  width: 18px;
+  text-align: center;
+  flex-shrink: 0;
+  transition: .25s;
+}
+
+.link-menu:hover {
+  background-color: var(--color-zinc-100);
+  color: var(--color-zinc-900);
+  border-left-color: var(--color-zinc-900);
+  padding-left: 16px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+}
+
+.link-menu:hover i {
+  scale: 1.15;
+}
+
+.link-menu:focus {
+  outline: none;
+  background-color: var(--color-zinc-200);
+  color: var(--color-zinc-900);
+  border-left-color: var(--color-zinc-900);
+  box-shadow: 0 0 0 2px var(--color-zinc-900);
+  scale: 0.98;
+}
+
+/* Menu ativo (Home) */
+.link-menu-ativo {
+  border-left-color: #a1a1aa;
+  box-shadow: 0 4px 10px rgba(24, 24, 27, 0.16);
+}
+
+.link-menu-ativo:hover {
+  background-color: var(--color-zinc-800);
+  color: #ffffff;
+  border-left-color: #ffffff;
+  box-shadow: 0 6px 14px rgba(24, 24, 27, 0.22);
+}
+
+.link-menu-ativo:focus {
+  outline: none;
+  background-color: var(--color-zinc-800);
+  color: #ffffff;
+  border-left-color: #ffffff;
+  box-shadow: 0 0 0 2px var(--color-zinc-900);
+  scale: 0.98;
+}
+
+/* Destaque semântico para o botão Sair */
+.link-sair:hover {
+  background-color: var(--color-danger-bg);
+  color: var(--color-danger-text);
+  border-left-color: var(--color-danger-text);
+}
+
+.link-sair:focus {
+  outline: none;
+  background-color: var(--color-danger-bg);
+  color: var(--color-danger-text);
+  border-left-color: var(--color-danger-text);
+  box-shadow: 0 0 0 2px var(--color-danger-text);
+  scale: 0.98;
+}
+
+/* Botões de filtro com alvo de toque mínimo de 44px */
+.btn-clique {
+  min-height: 44px;
+  transition: .25s;
+}
+
+.btn-clique:hover {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
 .btn-clique:focus {
   outline: none;
   box-shadow: 0 0 0 2px var(--color-zinc-900);
+  scale: 0.98;
+}
+
+.btn-ativo:hover {
+  background-color: var(--color-zinc-800);
+  color: #ffffff;
+}
+
+/* Tipografia fluida nos valores dos cards */
+.valor-card {
+  font-size: clamp(1.35rem, 4.5vw, 1.875rem);
+  line-height: 1.2;
 }
 
 .card-fintech {
@@ -42,18 +212,20 @@
 }
 
 .tabela-wrapper {
+  width: 100%;
   overflow-x: auto;
 }
 
 .tabela-fintech {
   border-collapse: collapse;
+  min-width: 640px;
 }
 
 .tabela-fintech caption {
   text-align: left;
-  font-size: 0.875rem;
+  font-size: 0.8rem;
   color: var(--color-zinc-500);
-  padding: 12px 20px;
+  padding: 12px 16px;
   border-bottom: 1px solid var(--color-zinc-200);
 }
 
@@ -71,6 +243,7 @@
   letter-spacing: 0.3px;
 }
 
+/* Layout desktop com barra lateral fixa e rolagem independente */
 @media (width >= 1024px) {
   .app-shell {
     height: 100dvh;
@@ -78,15 +251,24 @@
   }
 
   .sidebar {
+    display: flex;
     height: 100dvh;
     overflow: hidden;
-    border-bottom: none;
     border-right: 1px solid var(--color-zinc-200);
   }
 
   .sidebar-topo {
     min-height: 0;
     overflow-y: auto;
+  }
+
+  .header-mobile-esquerda,
+  .titulo-pagina-mobile {
+    display: none;
+  }
+
+  .header-desktop-titulo {
+    display: block;
   }
 
   .conteudo-shell {
